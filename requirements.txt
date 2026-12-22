@@ -1,0 +1,2 @@
+Markdown==3.8.1
+reportlab==4.5.1
