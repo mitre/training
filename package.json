@@ -2,7 +2,9 @@
   "name": "caldera-training",
   "description": "Caldera training plugin",
   "devDependencies": {
-    "eslint": "^10.8.1"
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.8.1",
+    "globals": "^17.15.1"
   },
   "scripts": {
     "lint": "eslint ./static/js/*.js"

@@ -1,6 +1,10 @@
 // ESLint flat config (ESLint 9+ no longer reads .eslintrc.*).
-// eslint-config-airbnb-base has no release that supports ESLint 9 or 10, so it was dropped.
+// eslint-config-airbnb-base has no release that supports ESLint 9 or 10, so the rules are @eslint/js recommended.
+const js = require("@eslint/js");
+const globals = require("globals");
+
 module.exports = [
+    js.configs.recommended,
     {
         files: ["static/js/**/*.js"],
         linterOptions: {
@@ -11,12 +15,16 @@ module.exports = [
             ecmaVersion: 2021,
             sourceType: "script",
             globals: {
-                $: "readonly",
-                jQuery: "readonly",
+                ...globals.browser,
+                ...globals.jquery,
                 stream: "readonly",
                 restRequest: "readonly",
                 certificates: "readonly",
             },
+        },
+        rules: {
+            "no-case-declarations": "off",
+            "no-unused-vars": "off",
         },
     },
 ];
